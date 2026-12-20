@@ -19,11 +19,8 @@ jobs: # the actual work to be done,everything indented under jobs is part of the
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2 # It downloads uv onto the VM and adds it to the PATH
 
-      - name: Check tools
-        run: |
-          uv --version
-          uv python list --only-installed
-      #  above line shows which Python versions uv can already see on this VM.
+      - name: Install dependencies
+        run: uv sync --locked # If uv.lock doesn't match pyproject.toml, it stops with an error instead of quietly updating the lock. CI should test exactly what you locked; a quiet change on the VM would hide that your lock file is out of date.
 
       - name: Greet # list item 2 in the todo list; this step is named "Greet"
         run: echo "Hello, world!" # runs a command on the virtual machine. In this case, it runs the echo command to print "Hello, world!" to the console.
