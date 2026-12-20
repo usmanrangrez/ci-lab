@@ -3,7 +3,7 @@ name: Hello CI from GitHub Actions
 
 on: # when should this workflow run?
   push: # one of the starting conditions. Start whenever a push is made to the repo.
-  # workflow_dispatch: # another starting condition. Start whenever a user manually triggers the workflow. (it adds a "Run workflow" button to the Actions tab of the repo)
+  workflow_dispatch: # another starting condition. Start whenever a user manually triggers the workflow. (it adds a "Run workflow" button to the Actions tab of the repo)
   # either of these starting conditions will trigger the workflow to run. You can have multiple starting conditions, or just one.
 
 jobs: # the actual work to be done,everything indented under jobs is part of the job
@@ -15,9 +15,20 @@ jobs: # the actual work to be done,everything indented under jobs is part of the
         # the above checkout actually copies the code from your repo to the virtual machine that github created for you to run this job on. You can then use that code in later steps of the job.
         # uses means use a ready-made action that someone else has written. You can find many ready-made actions in the GitHub Marketplace. You can also write your own actions.
         # uses means "use someone else's code for me"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2 # It downloads uv onto the VM and adds it to the PATH
+
+      - name: Check tools
+      - run: |
+          uv --version
+          uv python list --only-installed
+      #  above line shows which Python versions uv can already see on this VM.
+
       - name: Greet # list item 2 in the todo list; this step is named "Greet"
         run: echo "Hello, world!" # runs a command on the virtual machine. In this case, it runs the echo command to print "Hello, world!" to the console.
         # run means "type the command yourself"
+        
       - name: Show me where I am # list item 3 in the todo list; this step is named "Show me where I am" 
         run: | # | means "the commands are on the next lines" the three indented lines run one after another
           uname -a  
