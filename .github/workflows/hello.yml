@@ -2,8 +2,8 @@
 name: Hello CI from GitHub Actions
 
 on: # when should this workflow run?
-  # push: # one of the starting conditions. Start whenever a push is made to the repo.
-  # workflow_dispatch: # another starting condition. Start whenever a user manually triggers the workflow. (it adds a "Run workflow" button to the Actions tab of the repo)
+  push: # one of the starting conditions. Start whenever a push is made to the repo.
+  workflow_dispatch: # another starting condition. Start whenever a user manually triggers the workflow. (it adds a "Run workflow" button to the Actions tab of the repo)
   # either of these starting conditions will trigger the workflow to run. You can have multiple starting conditions, or just one.
 
 jobs: # the actual work to be done,everything indented under jobs is part of the job
