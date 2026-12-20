@@ -9,6 +9,9 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
+      - name: Get my code
+        uses: actions/checkout@v7
+
       - name: Greet
         run: echo "Hello from a GitHub runner VM"
 
