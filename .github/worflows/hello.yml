@@ -1,0 +1,19 @@
+# .github/workflows/hello.yml
+name: Hello CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet
+        run: echo "Hello from a GitHub runner VM"
+
+      - name: Show where I am
+        run: |
+          uname -a
+          pwd
+          ls -la
