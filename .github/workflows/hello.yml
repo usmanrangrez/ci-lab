@@ -20,7 +20,7 @@ jobs: # the actual work to be done,everything indented under jobs is part of the
         uses: astral-sh/setup-uv@v10.4.2 # It downloads uv onto the VM and adds it to the PATH
 
       - name: Check tools
-      - run: |
+        run: |
           uv --version
           uv python list --only-installed
       #  above line shows which Python versions uv can already see on this VM.
@@ -28,7 +28,7 @@ jobs: # the actual work to be done,everything indented under jobs is part of the
       - name: Greet # list item 2 in the todo list; this step is named "Greet"
         run: echo "Hello, world!" # runs a command on the virtual machine. In this case, it runs the echo command to print "Hello, world!" to the console.
         # run means "type the command yourself"
-        
+
       - name: Show me where I am # list item 3 in the todo list; this step is named "Show me where I am" 
         run: | # | means "the commands are on the next lines" the three indented lines run one after another
           uname -a  
