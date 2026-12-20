@@ -22,12 +22,8 @@ jobs: # the actual work to be done,everything indented under jobs is part of the
       - name: Install dependencies
         run: uv sync --locked # If uv.lock doesn't match pyproject.toml, it stops with an error instead of quietly updating the lock. CI should test exactly what you locked; a quiet change on the VM would hide that your lock file is out of date.
 
-      - name: Greet # list item 2 in the todo list; this step is named "Greet"
-        run: echo "Hello, world!" # runs a command on the virtual machine. In this case, it runs the echo command to print "Hello, world!" to the console.
-        # run means "type the command yourself"
+      - name: Lint
+        run: uv run ruff check . # scans every .py file under the current folder (.) for mistakes like unused imports or undefined names. If it finds a problem, it exits with a non-zero code, and that turns the step red.
 
-      - name: Show me where I am # list item 3 in the todo list; this step is named "Show me where I am" 
-        run: | # | means "the commands are on the next lines" the three indented lines run one after another
-          uname -a  
-          pwd
-          ls -la
+      - name: Test. # Core idea: CI doesn't understand "passed" or "failed". It only sees exit codes. 0 means green, anything else means red. Ruff and pytest produce those codes for you
+        run: uv run pytest # finds files named test_*.py, runs every test_ function in them, and exits non-zero if any assert fails.
